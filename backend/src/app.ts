@@ -3,7 +3,9 @@ import path from 'node:path';
 import { filterRecords, loadData, summarize } from './data';
 export const app = express();
 app.use(express.json());
-const frontendDist = path.resolve(process.cwd(), 'frontend/dist');
+// In production this file is compiled to backend/dist/src/app.js. Resolve the
+// frontend relative to that location so it works when Render starts in backend/.
+const frontendDist = path.resolve(__dirname, '../../../frontend/dist');
 function query(req: Request, res: Response) {
   const { service, startDate, endDate } = req.query;
   if ([service, startDate, endDate].some(v => v !== undefined && typeof v !== 'string')) { res.status(400).json({ error: 'Query parameters must be strings' }); return null; }
